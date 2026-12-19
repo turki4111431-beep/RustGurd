@@ -3129,9 +3129,9 @@ dependencies = [
 
 [[package]]
 name = "rustsec"
-version = "0.34.0"
+version = "0.34.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68ae9e5b3b8a34495b7c623bc00f02fcff98e6c7188358c8774ccb4effb7994c"
+checksum = "8a65c868e3db10a21acb88c55c123fc6e850187901e9ee7b352ff7cb290558b4"
 dependencies = [
  "cargo-lock",
  "cvss",
