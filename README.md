@@ -2,13 +2,35 @@
 
 [العربية](README.ar.md) · [Rules](docs/rules.md) · [Security Diff](docs/security-diff.md) · [Configuration](docs/configuration.md)
 
-**Status: beta source release — GUI and automated builds require verification.**
-
 RustGuard is a local security scanner with an English desktop GUI and a command-line interface. The CLI is a tool for catching credentials and sensitive files before a commit. It also checks a Rust workspace's `Cargo.lock` against a local RustSec snapshot. The CLI and remediation guidance are available in English and Arabic.
 
 A staged scan reads **what Git will commit**, even if you've already removed a credential from the working file. **Security Diff** lets a team review existing problems and fail CI only when a new finding meets its severity threshold.
 
-## Install
+## Download the desktop app
+
+| Platform | Download | Open |
+| --- | --- | --- |
+| Windows x64 | [RustGuard GUI .exe](https://github.com/turki4111431-beep/RustGurd/releases/download/v0.1.0/RustGuard-v0.1.0-windows-x64.exe) | Double-click the downloaded file. |
+| Linux x86-64 | [RustGuard GUI AppImage](https://github.com/turki4111431-beep/RustGurd/releases/download/v0.1.0/RustGuard-v0.1.0-linux-x86_64.AppImage) | Mark it executable, then open it. |
+
+On Linux, run these commands from the download folder.
+
+```sh
+chmod +x RustGuard-v0.1.0-linux-x86_64.AppImage
+./RustGuard-v0.1.0-linux-x86_64.AppImage
+```
+
+If FUSE is unavailable, run the AppImage with `--appimage-extract-and-run`. The download checksums and earlier beta source are on the [Releases page](https://github.com/turki4111431-beep/RustGurd/releases).
+
+## Run a scan in the GUI
+
+1. Click **Browse project…** and select a folder you are authorized to scan.
+2. Choose **Local secrets**, **Git staged changes**, **Git history**, or **Rust dependency audit**. The audit needs a local [RustSec database](docs/audit.md).
+3. Click **Run scan**. Expand a finding for remediation guidance or use **Export report…** to save JSON, SARIF, or text.
+
+For build instructions, see the [desktop guide](docs/gui.md).
+
+## Build the command-line tool from source
 
 From the source directory, with [Rust stable](https://www.rust-lang.org/tools/install) and its platform linker installed, run
 
@@ -19,8 +41,6 @@ rustguard doctor
 ```
 
 The first build may download the locked dependencies. Use `cargo install --offline --locked --path .` with a populated cache. Project scans have no online setup step. Git scans and hook management require a patched Git with [`--no-lazy-fetch` support](https://git-scm.com/docs/git/2.45.0), version 2.45 or newer.
-
-For a packaged build, verify the archive against `SHA256SUMS` from a trusted distribution. On Windows use `Get-FileHash .\rustguard-0.1.0-x86_64-pc-windows-msvc.zip -Algorithm SHA256`. On Linux use `sha256sum` and on macOS use `shasum -a 256` followed by the archive name. Extract the archive and place `rustguard.exe` or `rustguard` on your `PATH`. Use a directory you control outside scanned projects. These are unsigned builds. See [release notes](CHANGELOG.md) for target status.
 
 ## Check a project
 
