@@ -1,0 +1,34 @@
+# Copy this into .github/workflows/ in a consuming project.
+# Set RUSTGUARD_REPOSITORY (owner/name) and RUSTGUARD_REVISION (reviewed full SHA)
+# as repository variables. Keep the baseline in the protected base branch.
+name: Security Diff
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ vars.RUSTGUARD_REPOSITORY }}
+          ref: ${{ vars.RUSTGUARD_REVISION }}
+          persist-credentials: false
+          path: scanner
+      - name: Build trusted tool
+        working-directory: scanner
+        run: cargo build --locked --release
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          path: base
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: candidate
+      - name: Fail on new high or critical findings
+        run: |
+          scanner/target/release/rustguard --root candidate --no-config baseline compare \
+            --no-ignore --baseline base/.rustguard-baseline.json --fail-on high

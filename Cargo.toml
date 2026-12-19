@@ -1,0 +1,48 @@
+[package]
+name = "rustguard"
+version = "0.1.0"
+edition = "2024"
+default-run = "rustguard"
+rust-version = "1.88"
+description = "Offline secret scanning, Security Diff and RustSec lockfile audits"
+license = "MIT"
+keywords = ["security", "secrets", "git", "rustsec", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+
+[features]
+gui = ["dep:eframe", "dep:rfd"]
+
+[dependencies]
+eframe = { version = "0.31", optional = true }
+rfd = { version = "0.15", optional = true }
+cap-fs-ext = "3.4"
+cap-std = "3.4"
+clap = { version = "4.6", features = ["derive", "env"] }
+ignore = "0.4"
+rayon = "1.11"
+regex = "1.12"
+rustsec = { version = "0.34", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+tempfile = "3.23"
+toml = "1.1"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+strip = "symbols"
+lto = "thin"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[[bench]]
+name = "scan"
+harness = false
+
+[[bin]]
+name = "rustguard-gui"
+path = "gui/main.rs"
+required-features = ["gui"]

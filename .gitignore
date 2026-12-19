@@ -1,0 +1,17 @@
+/target/
+/dist/
+*.pdb
+*.sarif
+rustguard-report*.json
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+/advisory-db/
+
+/test-secret.txt
+*.exe

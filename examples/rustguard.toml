@@ -1,0 +1,23 @@
+# rustguard init writes this file as .rustguard.toml at the project root.
+language = "en" # en or ar
+fail_on = "high"
+threads = 4
+max_file_bytes = 4194304
+max_line_bytes = 65536
+max_files = 100000
+max_total_bytes = 2147483648
+max_commits = 1000
+max_findings = 5000
+entropy = false
+entropy_threshold = 4.5
+entropy_min_length = 24
+
+# Gitignore patterns, e.g. ["/fixtures/generated/", "*.snapshot"]
+exclude = []
+# Exact lowercase SHA-256 fingerprints from reviewed findings.
+suppress = []
+
+# [[rules]]
+# id = "internal-token"
+# pattern = 'DEMO_[A-Z0-9]{20}'
+# severity = "high"
