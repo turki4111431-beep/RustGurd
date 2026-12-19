@@ -16,7 +16,7 @@ gui = ["dep:eframe", "dep:rfd"]
 eframe = { version = "0.31", optional = true }
 rfd = { version = "0.15", optional = true }
 cap-fs-ext = "3.4"
-cap-std = "3.4"
+cap-std = "4.0"
 clap = { version = "4.6", features = ["derive", "env"] }
 ignore = "0.4"
 rayon = "1.11"
